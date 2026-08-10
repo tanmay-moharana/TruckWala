@@ -1,0 +1,54 @@
+:root {
+  --ink: #0b0908;
+  --fog: #f3ebe0;
+  --amber: #e8a35a;
+  --ember: #c45c2a;
+  --rain: #6f8f9e;
+  --glass: rgba(255, 248, 240, 0.1);
+  --glass-border: rgba(255, 248, 240, 0.22);
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  color: var(--fog);
+  background: var(--ink);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background: #0b0908;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--ink);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
