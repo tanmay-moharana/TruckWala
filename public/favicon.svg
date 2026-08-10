@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0b0908"/>
-  <circle cx="32" cy="32" r="18" stroke="#e8a35a" stroke-width="3"/>
-  <circle cx="32" cy="32" r="5" fill="#e8a35a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#08070f"/>
+  <!-- road receding to a vanishing point -->
+  <path d="M32 22 L58 58 H6 Z" fill="#1d1a2b"/>
+  <!-- centre line -->
+  <g fill="#ffb703">
+    <rect x="31" y="26" width="2" height="4" rx="1"/>
+    <rect x="30.6" y="34" width="2.8" height="5.5" rx="1.2"/>
+    <rect x="30" y="45" width="4" height="8" rx="1.6"/>
+  </g>
+  <!-- shoulder reflectors -->
+  <circle cx="17" cy="52" r="2.4" fill="#e5383b"/>
+  <circle cx="47" cy="52" r="2.4" fill="#fff3d6"/>
+  <!-- headlamp glow on the horizon -->
+  <circle cx="32" cy="20" r="7" fill="#ffb703" opacity="0.28"/>
+  <circle cx="32" cy="20" r="3" fill="#fff6de"/>
 </svg>

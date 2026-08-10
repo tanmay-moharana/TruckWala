@@ -30,9 +30,12 @@ export function Player({ tracks, onPlayingChange }: Props) {
   const [volume, setVolume] = useState(0.8);
   const [muted, setMuted] = useState(false);
   const [queueOpen, setQueueOpen] = useState(false);
+  /** Id of the track whose cover 404'd, so the label falls back gracefully. */
+  const [failedCover, setFailedCover] = useState<string | null>(null);
 
   const track = tracks[index] ?? tracks[0];
   const cover = track.cover || `https://i.ytimg.com/vi/${track.youtubeId}/hqdefault.jpg`;
+  const coverBroken = failedCover === track.id;
 
   const indexRef = useRef(index);
   indexRef.current = index;
@@ -165,7 +168,17 @@ export function Player({ tracks, onPlayingChange }: Props) {
 
       <section className="deck" aria-label="Player">
         <div className={`record${engine.playing ? " is-spinning" : ""}`}>
-          <img className="record-label" src={cover} alt={`${track.title} cover art`} />
+          {coverBroken ? (
+            <span className="record-label record-label--painted" role="img"
+              aria-label={`${track.title} — no cover art`} />
+          ) : (
+            <img
+              className="record-label"
+              src={cover}
+              alt={`${track.title} cover art`}
+              onError={() => setFailedCover(track.id)}
+            />
+          )}
           <span className="record-hole" aria-hidden="true" />
         </div>
 

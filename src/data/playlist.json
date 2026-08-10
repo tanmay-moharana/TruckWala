@@ -4,7 +4,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Main Tera",
     "artist": "Kalank — DJ ABD",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 0,
     "end": 81,
     "spotifyUri": null
@@ -14,7 +14,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Tum Ho",
     "artist": "Rockstar — Harrlin Beats",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 81,
     "end": 218,
     "spotifyUri": null
@@ -24,7 +24,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Jiyen Kyun",
     "artist": "Dum Maaro Dum — Branded Cheetah",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 218,
     "end": 383,
     "spotifyUri": null
@@ -34,7 +34,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Tune Jo Na Kaha",
     "artist": "New York — Branded Cheetah",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 383,
     "end": 455,
     "spotifyUri": null
@@ -44,7 +44,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Agar Tum Saath Ho",
     "artist": "Tamasha — WORMONO & Drifting Lights",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 455,
     "end": 725,
     "spotifyUri": null
@@ -54,7 +54,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Abhi Mujh Me Kahin",
     "artist": "Agneepath — aMeth Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 725,
     "end": 825,
     "spotifyUri": null
@@ -64,7 +64,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Humnava Mere",
     "artist": "Jubin Nautiyal — Xclbr Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 825,
     "end": 1071,
     "spotifyUri": null
@@ -74,7 +74,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Jaane Ki Zidd Na Karo",
     "artist": "Arijit Singh — P.N.D.A Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1071,
     "end": 1247,
     "spotifyUri": null
@@ -84,7 +84,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Darkhast",
     "artist": "Shivaay — Veerdo",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1247,
     "end": 1329,
     "spotifyUri": null
@@ -94,7 +94,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Saibo",
     "artist": "Shor In The City — VIBIE Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1329,
     "end": 1473,
     "spotifyUri": null
@@ -104,7 +104,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Dil Mere",
     "artist": "The Local Train — WORMONO",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1473,
     "end": 1632,
     "spotifyUri": null
@@ -114,7 +114,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Gori Baiya Tope Vaar Du",
     "artist": "Lata Mangeshkar — Advait",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1632,
     "end": 1731,
     "spotifyUri": null
@@ -124,7 +124,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Ilahi",
     "artist": "Yeh Jawaani Hai Deewani — Sleep Makes Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1731,
     "end": 1866,
     "spotifyUri": null
@@ -134,7 +134,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Roobaroo",
     "artist": "Rang De Basanti — Malhar_Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 1866,
     "end": 2147,
     "spotifyUri": null
@@ -144,7 +144,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Roke Na Ruke Naina",
     "artist": "Badrinath Ki Dulhania — DJ Jeff Dubai",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 2147,
     "end": 2367,
     "spotifyUri": null
@@ -154,7 +154,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Chal Ghar Chalein",
     "artist": "Malang — Rittick Maity",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 2367,
     "end": 2594,
     "spotifyUri": null
@@ -164,7 +164,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Phir Le Aya Dil",
     "artist": "Barfi — Dj Dew",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 2594,
     "end": 2792,
     "spotifyUri": null
@@ -174,7 +174,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Zara Zara",
     "artist": "RHTDM — Harrlin Beats",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 2792,
     "end": 2950,
     "spotifyUri": null
@@ -184,7 +184,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Tum Se Hi",
     "artist": "Jab We Met — Harrlin Beats",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 2950,
     "end": 3065,
     "spotifyUri": null
@@ -194,7 +194,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Kinna Sona",
     "artist": "Bhaag Johnny — Papa Pandey",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 3065,
     "end": 3203,
     "spotifyUri": null
@@ -204,7 +204,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Yeh Dooriyan",
     "artist": "Love Aaj Kal — WORMONO",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 3203,
     "end": 3426,
     "spotifyUri": null
@@ -214,7 +214,7 @@
     "youtubeId": "KRA26LhuTP4",
     "title": "Safarnama",
     "artist": "Tamasha — aMeth Music",
-    "cover": "/covers/album-art.jpg",
+    "cover": null,
     "start": 3426,
     "end": 3600,
     "spotifyUri": null

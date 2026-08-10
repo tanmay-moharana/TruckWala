@@ -1,13 +1,21 @@
 :root {
-  --ink: #0b0908;
-  --fog: #f3ebe0;
-  --amber: #e8a35a;
-  --ember: #c45c2a;
-  --rain: #6f8f9e;
-  --glass: rgba(255, 248, 240, 0.1);
-  --glass-border: rgba(255, 248, 240, 0.22);
-  --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
-  color: var(--fog);
+  /* Lifted off a painted tailgate: marigold, sindoor red, peacock, rani pink,
+     over night-road black, with chrome for the trim. */
+  --ink: #08070f;
+  --road: #141220;
+  --cream: #fff3d6;
+  --marigold: #ffb703;
+  --sindoor: #e5383b;
+  --peacock: #12a5a0;
+  --rani: #d81e5b;
+  --chrome: #c9d6df;
+  --dim: #9a93a6;
+
+  --panel: rgba(16, 13, 24, 0.76);
+  --hairline: rgba(255, 243, 214, 0.12);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+
+  color: var(--cream);
   background: var(--ink);
   font-family: "Figtree", system-ui, sans-serif;
   font-synthesis: none;
@@ -26,13 +34,12 @@ body,
 #root {
   min-height: 100%;
   margin: 0;
-  background: #0b0908;
+  background: var(--ink);
 }
 
 body {
   min-height: 100dvh;
   overflow-x: hidden;
-  background: var(--ink);
 }
 
 button {

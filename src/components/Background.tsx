@@ -1,72 +1,25 @@
 import { useEffect, useRef } from "react";
 
-type Drop = {
-  x: number;
-  y: number;
-  length: number;
-  speed: number;
-  alpha: number;
-  width: number;
-};
+/**
+ * A night highway seen from the cab: road rushing under you, reflectors
+ * streaking past, oncoming headlights, rain on the windscreen. Everything
+ * moving is drawn on one canvas so the perspective stays consistent; the sky,
+ * vignette and grain are CSS underneath and on top.
+ *
+ * Speed lifts while audio is playing — the only thing on the page that reacts
+ * to playback.
+ */
 
-type Bead = { x: number; y: number; r: number; alpha: number };
-
-/** Deterministic pseudo-random, so the skyline is identical on every load. */
-function lcg(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 1664525 + 1013904223) % 4294967296;
-    return state / 4294967296;
-  };
-}
-
-type Building = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  windows: { x: number; y: number }[];
-};
-
-const SKYLINE_W = 1440;
-const SKYLINE_H = 420;
-
-function buildSkyline(): Building[] {
-  const random = lcg(20260810);
-  const buildings: Building[] = [];
-  let x = -20;
-
-  while (x < SKYLINE_W) {
-    const w = 42 + Math.round(random() * 74);
-    const h = 90 + Math.round(random() * 240);
-    const y = SKYLINE_H - h;
-    const windows: { x: number; y: number }[] = [];
-
-    // A sparse grid of lit windows — most flats are dark at this hour.
-    for (let wy = y + 14; wy < SKYLINE_H - 16; wy += 20) {
-      for (let wx = x + 9; wx < x + w - 12; wx += 15) {
-        if (random() < 0.34) windows.push({ x: wx, y: wy });
-      }
-    }
-
-    buildings.push({ x, y, w, h, windows });
-    x += w + 5 + Math.round(random() * 12);
-  }
-
-  return buildings;
-}
-
-const SKYLINE = buildSkyline();
+type Headlight = { p: number; speed: number; side: -1 | 1 };
+type Drop = { x: number; y: number; length: number; speed: number; alpha: number };
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/**
- * A monsoon window, composed rather than photographed: gradient sky and city
- * glow in CSS, rain and condensation on a canvas. Rain thickens while audio is
- * playing, which is the only thing on the page that reacts to playback.
- */
+/** Horizon-to-bottom easing that reads as perspective rather than a ramp. */
+const depth = (p: number) => Math.pow(p, 2.2);
+
 export function Background({ playing }: { playing: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const playingRef = useRef(playing);
@@ -78,38 +31,35 @@ export function Background({ playing }: { playing: boolean }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = 0;
-    let height = 0;
-    let drops: Drop[] = [];
-    let beads: Bead[] = [];
-    let frame = 0;
-    let flash = 0;
-    let nextFlash = 400 + Math.random() * 900;
-    let ticks = 0;
-
     const reduced = prefersReducedMotion();
 
-    const seed = () => {
-      // Two depths of rain: far drops are thin and slow, near drops fast.
-      const count = reduced ? 0 : Math.round((width * height) / 9000);
-      drops = Array.from({ length: count }, () => {
-        const far = Math.random() < 0.55;
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          length: far ? 8 + Math.random() * 12 : 16 + Math.random() * 26,
-          speed: far ? 3.2 + Math.random() * 2.4 : 7 + Math.random() * 5,
-          alpha: far ? 0.08 + Math.random() * 0.1 : 0.16 + Math.random() * 0.18,
-          width: far ? 0.7 : 1.15,
-        };
-      });
+    let width = 0;
+    let height = 0;
+    let horizon = 0;
+    let frame = 0;
+    let dashOffset = 0;
+    let reflectorOffset = 0;
 
-      const beadCount = Math.round((width * height) / 26000);
-      beads = Array.from({ length: beadCount }, () => ({
+    const DASHES = 14;
+    const REFLECTORS = 18;
+
+    let headlights: Headlight[] = [];
+    let drops: Drop[] = [];
+
+    const seed = () => {
+      headlights = [
+        { p: 0.05, speed: 0.0016, side: -1 },
+        { p: 0.42, speed: 0.0021, side: -1 },
+        { p: 0.74, speed: 0.0013, side: -1 },
+      ];
+
+      const count = reduced ? 0 : Math.round((width * height) / 14000);
+      drops = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 0.6 + Math.random() * 2.4,
-        alpha: 0.05 + Math.random() * 0.14,
+        length: 10 + Math.random() * 24,
+        speed: 6 + Math.random() * 7,
+        alpha: 0.08 + Math.random() * 0.16,
       }));
     };
 
@@ -117,59 +67,133 @@ export function Background({ playing }: { playing: boolean }) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
+      horizon = height * 0.44;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       seed();
     };
 
-    const drawBeads = () => {
-      for (const bead of beads) {
-        ctx.beginPath();
-        ctx.arc(bead.x, bead.y, bead.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 232, 240, ${bead.alpha})`;
-        ctx.fill();
+    const roadY = (p: number) => horizon + (height - horizon) * depth(p);
+    // Keeps both shoulders on screen; a wider road throws the edges off at an
+    // angle that stops reading as perspective.
+    const roadHalf = (p: number) => 24 + (width * 0.6 - 24) * depth(p);
+    const centerX = () => width / 2;
+
+    const drawRoad = () => {
+      const cx = centerX();
+
+      // Asphalt: a trapezoid from the vanishing point down past both edges.
+      ctx.beginPath();
+      ctx.moveTo(cx - roadHalf(0), roadY(0));
+      ctx.lineTo(cx + roadHalf(0), roadY(0));
+      ctx.lineTo(cx + roadHalf(1), roadY(1));
+      ctx.lineTo(cx - roadHalf(1), roadY(1));
+      ctx.closePath();
+      const asphalt = ctx.createLinearGradient(0, horizon, 0, height);
+      asphalt.addColorStop(0, "#1d1a2b");
+      asphalt.addColorStop(0.45, "#141220");
+      asphalt.addColorStop(1, "#0c0a14");
+      ctx.fillStyle = asphalt;
+      ctx.fill();
+    };
+
+    const drawDashes = () => {
+      const cx = centerX();
+      for (let i = 0; i < DASHES; i += 1) {
+        const p = ((i + dashOffset) % DASHES) / DASHES;
+        if (p <= 0.008) continue;
+        const yTop = roadY(p);
+        const yBottom = roadY(Math.min(1, p + 0.035));
+        const w = 1.4 + roadHalf(p) * 0.013;
+        ctx.fillStyle = `rgba(255, 183, 3, ${0.18 + depth(p) * 0.7})`;
+        ctx.fillRect(cx - w / 2, yTop, w, Math.max(1.4, yBottom - yTop));
       }
     };
 
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-      drawBeads();
+    const drawReflectors = () => {
+      const cx = centerX();
+      for (let i = 0; i < REFLECTORS; i += 1) {
+        const p = ((i + reflectorOffset) % REFLECTORS) / REFLECTORS;
+        if (p <= 0.02) continue;
+        const y = roadY(p);
+        const half = roadHalf(p);
+        const r = 0.9 + depth(p) * 4.2;
+        const alpha = 0.2 + depth(p) * 0.75;
 
-      // A rare, soft sheet-lightning glow — slow and low-contrast on purpose.
-      if (!reduced) {
-        ticks += 1;
-        if (ticks > nextFlash) {
-          flash = 1;
-          ticks = 0;
-          nextFlash = 500 + Math.random() * 1200;
-        }
-        if (flash > 0) {
-          ctx.fillStyle = `rgba(173, 196, 230, ${flash * 0.055})`;
-          ctx.fillRect(0, 0, width, height);
-          flash = Math.max(0, flash - 0.014);
+        for (const side of [-1, 1]) {
+          ctx.beginPath();
+          ctx.arc(cx + side * half, y, r, 0, Math.PI * 2);
+          ctx.fillStyle =
+            side === -1
+              ? `rgba(229, 56, 59, ${alpha})`
+              : `rgba(255, 243, 214, ${alpha})`;
+          ctx.fill();
         }
       }
+    };
 
-      const intensity = playingRef.current ? 1 : 0.55;
+    const drawHeadlights = () => {
+      const cx = centerX();
+      for (const light of headlights) {
+        const y = roadY(light.p);
+        const half = roadHalf(light.p);
+        const spread = 8 + depth(light.p) * 46;
+        const r = 1.6 + depth(light.p) * 13;
+        const x = cx + light.side * half * 0.5;
+
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+        glow.addColorStop(0, `rgba(255, 245, 214, ${0.5 * (0.25 + depth(light.p))})`);
+        glow.addColorStop(1, "rgba(255, 245, 214, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
+
+        for (const offset of [-spread / 2, spread / 2]) {
+          ctx.beginPath();
+          ctx.arc(x + offset, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 232, ${0.4 + depth(light.p) * 0.6})`;
+          ctx.fill();
+        }
+      }
+    };
+
+    const drawRain = (intensity: number) => {
       ctx.lineCap = "round";
+      ctx.lineWidth = 1.1;
       for (const drop of drops) {
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(203, 225, 245, ${drop.alpha * intensity})`;
-        ctx.lineWidth = drop.width;
+        ctx.strokeStyle = `rgba(214, 231, 245, ${drop.alpha * intensity})`;
         ctx.moveTo(drop.x, drop.y);
-        // Slight slant so it reads as wind-driven rain.
-        ctx.lineTo(drop.x - drop.length * 0.22, drop.y + drop.length);
+        ctx.lineTo(drop.x - drop.length * 0.18, drop.y + drop.length);
         ctx.stroke();
 
         drop.y += drop.speed * intensity;
-        drop.x -= drop.speed * 0.22 * intensity;
-
+        drop.x -= drop.speed * 0.18 * intensity;
         if (drop.y > height) {
           drop.y = -drop.length;
           drop.x = Math.random() * (width + 120);
         }
         if (drop.x < -60) drop.x = width + Math.random() * 60;
+      }
+    };
+
+    const render = () => {
+      const intensity = playingRef.current ? 1 : 0.55;
+
+      ctx.clearRect(0, 0, width, height);
+      drawRoad();
+      drawDashes();
+      drawReflectors();
+      drawHeadlights();
+      drawRain(intensity);
+
+      dashOffset += 0.055 * intensity;
+      reflectorOffset += 0.045 * intensity;
+      for (const light of headlights) {
+        light.p += light.speed * intensity * 6;
+        // Recycle before they reach the viewer — at p≈1 a pair fills the frame
+        // as two bare discs rather than passing traffic.
+        if (light.p > 0.82) light.p = 0;
       }
 
       frame = requestAnimationFrame(render);
@@ -179,7 +203,10 @@ export function Background({ playing }: { playing: boolean }) {
 
     if (reduced) {
       ctx.clearRect(0, 0, width, height);
-      drawBeads();
+      drawRoad();
+      drawDashes();
+      drawReflectors();
+      drawHeadlights();
     } else {
       frame = requestAnimationFrame(render);
     }
@@ -196,40 +223,8 @@ export function Background({ playing }: { playing: boolean }) {
   return (
     <div className="scene" aria-hidden="true">
       <div className="scene-sky" />
-
-      <svg
-        className="scene-skyline"
-        viewBox={`0 0 ${SKYLINE_W} ${SKYLINE_H}`}
-        preserveAspectRatio="none"
-        focusable="false"
-      >
-        {SKYLINE.map((building, i) => (
-          <g key={i}>
-            <rect
-              x={building.x}
-              y={building.y}
-              width={building.w}
-              height={building.h}
-              fill="#0a0711"
-            />
-            {building.windows.map((window, j) => (
-              <rect
-                key={j}
-                x={window.x}
-                y={window.y}
-                width={5}
-                height={7}
-                fill="#e8a35a"
-                opacity={0.35 + ((i + j) % 4) * 0.12}
-              />
-            ))}
-          </g>
-        ))}
-      </svg>
-
-      <div className="scene-glow" />
-      <div className="scene-haze" />
-      <canvas ref={canvasRef} className="scene-rain" />
+      <div className="scene-dhaba" />
+      <canvas ref={canvasRef} className="scene-road" />
       <div className="scene-vignette" />
       <div className="scene-grain" />
     </div>

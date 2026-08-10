@@ -3,13 +3,14 @@ import playlist from "./data/playlist.json";
 import { Background } from "./components/Background";
 import { OnlineBadge } from "./components/OnlineBadge";
 import { Player } from "./components/Player";
+import { Wordmark } from "./components/Wordmark";
 import type { Track } from "./types";
 import "./App.css";
 
 const tracks = playlist as Track[];
 
 export default function App() {
-  // Lifted so the rain can pick up while something is playing.
+  // Lifted so the highway speeds up while something is playing.
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -17,18 +18,9 @@ export default function App() {
       <Background playing={playing} />
 
       <main className="stage">
-        <h1 className="sr-only">Baithak</h1>
-
         <OnlineBadge />
 
-        <div className="marquee-logo">
-          <img
-            src="/logo.png"
-            alt="Baithak — Indian Lofi. Real Moments."
-            width={993}
-            height={330}
-          />
-        </div>
+        <Wordmark />
 
         <div className="player-dock">
           <Player tracks={tracks} onPlayingChange={setPlaying} />

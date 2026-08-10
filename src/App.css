@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Scene — a monsoon window over the city, composed rather than photographed.
-   Sky, skyline and glow are markup; rain and condensation are on the canvas.
+   Scene — a night highway from the cab. Everything that moves lives on the
+   canvas; the sky, roadside glow, vignette and grain sit around it.
    ========================================================================== */
 
 .scene {
@@ -9,73 +9,38 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #05040c;
+  background: var(--ink);
 }
 
 .scene-sky {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 70% at 50% 100%, rgba(196, 92, 42, 0.34) 0%, transparent 62%),
+    radial-gradient(90% 46% at 50% 44%, rgba(255, 183, 3, 0.16) 0%, transparent 60%),
     linear-gradient(
       to bottom,
       #05040c 0%,
-      #0d0a1e 26%,
-      #1a1130 52%,
-      #2b1834 74%,
-      #3a1f31 100%
+      #0b0918 22%,
+      #14102a 36%,
+      #241634 43%,
+      #2e1a2c 46%,
+      #08070f 47%
     );
 }
 
-.scene-skyline {
+/* Dhaba and truck-stop light spilling in from the shoulder. */
+.scene-dhaba {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: clamp(240px, 44vh, 460px);
-  display: block;
-  filter: drop-shadow(0 -14px 34px rgba(232, 163, 90, 0.16));
-}
-
-/* Sodium-lamp haze sitting on the rooftops. */
-.scene-glow {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 52vh;
-  background: radial-gradient(
-    90% 100% at 50% 100%,
-    rgba(232, 163, 90, 0.28) 0%,
-    rgba(196, 92, 42, 0.12) 38%,
-    transparent 72%
-  );
+  inset: 0;
+  background:
+    radial-gradient(28% 16% at 8% 46%, rgba(255, 183, 3, 0.22), transparent 70%),
+    radial-gradient(24% 13% at 94% 45%, rgba(229, 56, 59, 0.18), transparent 70%),
+    radial-gradient(30% 12% at 66% 43%, rgba(18, 165, 160, 0.14), transparent 72%);
+  filter: blur(6px);
   mix-blend-mode: screen;
 }
 
-.scene-haze {
-  position: absolute;
-  inset: -12% -30% auto -30%;
-  height: 62%;
-  background:
-    radial-gradient(46% 60% at 22% 42%, rgba(111, 143, 158, 0.16), transparent 70%),
-    radial-gradient(40% 54% at 62% 32%, rgba(111, 143, 158, 0.12), transparent 70%),
-    radial-gradient(36% 50% at 86% 52%, rgba(160, 130, 190, 0.1), transparent 70%);
-  filter: blur(14px);
-  animation: drift 64s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(-3%, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(4%, -2%, 0) scale(1.08);
-  }
-}
-
-.scene-rain {
+.scene-road {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -87,9 +52,9 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    76% 68% at 50% 46%,
-    transparent 40%,
-    rgba(4, 3, 10, 0.58) 100%
+    78% 70% at 50% 46%,
+    transparent 38%,
+    rgba(3, 2, 8, 0.68) 100%
   );
 }
 
@@ -102,7 +67,7 @@
 }
 
 /* ==========================================================================
-   Stage
+   Stage + wordmark
    ========================================================================== */
 
 .stage {
@@ -114,21 +79,6 @@
   align-items: center;
   justify-content: center;
   padding: 5rem 0 3rem;
-  background: transparent;
-}
-
-/* Centred wordmark sitting above the deck. */
-.marquee-logo {
-  width: clamp(11rem, 30vw, 17rem);
-  margin-bottom: 2.25rem;
-  line-height: 0;
-  filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.55));
-}
-
-.marquee-logo img {
-  width: 100%;
-  height: auto;
-  display: block;
 }
 
 .sr-only {
@@ -143,6 +93,60 @@
   border: 0;
 }
 
+.wordmark {
+  margin-bottom: 2.25rem;
+  text-align: center;
+}
+
+.wordmark-horn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--marigold);
+}
+
+.wordmark-horn em {
+  font-style: normal;
+  color: var(--sindoor);
+}
+
+.wordmark-rule {
+  width: clamp(18px, 6vw, 44px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--peacock), transparent);
+}
+
+.wordmark-name {
+  margin: 0;
+  font-family: "Rozha One", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 11vw, 5.25rem);
+  line-height: 0.95;
+  color: var(--cream);
+  /* Hand-painted signage: a hard shadow and a thin keyline. */
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.5),
+    0 0 26px rgba(255, 183, 3, 0.28);
+}
+
+.wordmark-name span {
+  color: var(--marigold);
+}
+
+.wordmark-sub {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 243, 214, 0.6);
+}
+
 .online {
   position: fixed;
   top: 1.25rem;
@@ -155,8 +159,8 @@
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--fog);
-  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5));
+  color: var(--cream);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.6));
 }
 
 .online-dot {
@@ -170,8 +174,8 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: #86efac;
-  opacity: 0.75;
+  background: var(--peacock);
+  opacity: 0.7;
   animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -180,8 +184,8 @@
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 999px;
-  background: #4ade80;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+  background: var(--peacock);
+  box-shadow: 0 0 8px rgba(18, 165, 160, 0.9);
 }
 
 @keyframes ping {
@@ -197,11 +201,11 @@
 }
 
 .online-label {
-  color: rgba(243, 235, 224, 0.7);
+  color: rgba(255, 243, 214, 0.7);
 }
 
 /* ==========================================================================
-   Deck — a frosted pill: record, metadata and transport on one line.
+   Deck — a painted panel with chrome trim.
    ========================================================================== */
 
 .player-dock {
@@ -213,7 +217,7 @@
 
 .player-wrap {
   width: 100%;
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .yt-hidden {
@@ -226,17 +230,45 @@
 }
 
 .deck {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 20px;
   width: 100%;
   padding: 14px 24px 14px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 248, 240, 0.09);
-  background: rgba(18, 15, 23, 0.72);
+  border: 1px solid var(--hairline);
+  background: var(--panel);
   -webkit-backdrop-filter: blur(40px);
   backdrop-filter: blur(40px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 243, 214, 0.08);
+}
+
+/* Chrome bead running around the panel edge. */
+.deck::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(
+    120deg,
+    var(--marigold),
+    var(--sindoor) 26%,
+    var(--peacock) 52%,
+    var(--rani) 74%,
+    var(--marigold)
+  );
+  opacity: 0.5;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* The cover is the label of a record, and the record turns while it plays. */
@@ -251,13 +283,13 @@
   background:
     repeating-radial-gradient(
       circle at 50% 50%,
-      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(255, 243, 214, 0.06) 0 1px,
       transparent 1px 4px
     ),
-    #0d0a12;
+    #0b0912;
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    0 8px 22px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 243, 214, 0.09);
 }
 
 .record.is-spinning {
@@ -278,13 +310,25 @@
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
 }
 
+/* Stand-in when the thumbnail can't be fetched: a painted paper label. */
+.record-label--painted {
+  background:
+    radial-gradient(circle at 50% 50%, var(--sindoor) 0 42%, transparent 42%),
+    conic-gradient(
+      var(--marigold) 0turn 0.25turn,
+      var(--peacock) 0.25turn 0.5turn,
+      var(--rani) 0.5turn 0.75turn,
+      var(--marigold) 0.75turn 1turn
+    );
+}
+
 .record-hole {
   position: absolute;
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #05040c;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(255, 243, 214, 0.16);
 }
 
 .deck-main {
@@ -301,11 +345,11 @@
 
 .deck-title {
   margin: 0;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  font-family: "Rozha One", Georgia, serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
   font-weight: 400;
   line-height: 1.15;
-  color: #f2ede4;
+  color: var(--cream);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -314,7 +358,7 @@
 .deck-artist {
   margin: 2px 0 0;
   font-size: 0.8125rem;
-  color: #a29ca8;
+  color: var(--dim);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -327,11 +371,11 @@
   gap: 10px;
   font-size: 10.5px;
   font-variant-numeric: tabular-nums;
-  color: #a29ca8;
+  color: var(--dim);
 }
 
 .deck-time-end {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 243, 214, 0.28);
 }
 
 .deck-state {
@@ -340,7 +384,7 @@
   gap: 5px;
   letter-spacing: 0.02em;
   text-transform: lowercase;
-  color: var(--amber);
+  color: var(--marigold);
 }
 
 .pill-dot {
@@ -348,7 +392,7 @@
   height: 5px;
   flex-shrink: 0;
   border-radius: 999px;
-  background: var(--amber);
+  background: var(--marigold);
   opacity: 0.5;
 }
 
@@ -393,7 +437,7 @@
 
 .ctrl.soft.is-active {
   opacity: 1;
-  background: rgba(232, 163, 90, 0.14);
+  background: rgba(255, 183, 3, 0.16);
 }
 
 .ctrl.tiny {
@@ -405,7 +449,7 @@
 
 .ctrl:hover:not(:disabled) {
   opacity: 1;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 243, 214, 0.08);
 }
 
 .ctrl:active:not(:disabled),
@@ -424,7 +468,7 @@
 .queue-toggle:focus-visible,
 .queue-row:focus-visible,
 .links a:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--marigold);
   outline-offset: 3px;
 }
 
@@ -435,13 +479,13 @@
   height: 50px;
   margin: 0 4px;
   border-radius: 999px;
-  background: #eadcc9;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(160deg, #fff6de, var(--marigold));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .play:hover:not(:disabled) {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
 }
 
 .play:disabled {
@@ -449,7 +493,7 @@
   cursor: not-allowed;
 }
 
-/* ---------- the row under the pill ---------- */
+/* ---------- the row under the panel ---------- */
 
 .deck-under {
   display: flex;
@@ -457,7 +501,7 @@
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  margin-top: 14px;
+  margin-top: 16px;
   padding: 0 14px;
 }
 
@@ -465,8 +509,8 @@
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 243, 214, 0.06);
+  border: 1px solid var(--hairline);
 }
 
 .source-btn {
@@ -474,17 +518,17 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(243, 235, 224, 0.55);
+  color: rgba(255, 243, 214, 0.55);
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .source-btn:hover {
-  color: var(--fog);
+  color: var(--cream);
 }
 
 .source-btn.is-active {
-  background: rgba(232, 163, 90, 0.16);
-  color: var(--amber);
+  background: rgba(255, 183, 3, 0.18);
+  color: var(--marigold);
 }
 
 .volume {
@@ -502,33 +546,33 @@
   align-items: center;
   gap: 12px;
   font-size: 11px;
-  color: rgba(243, 235, 224, 0.55);
+  color: rgba(255, 243, 214, 0.55);
 }
 
 .links a:hover,
 .queue-toggle:hover {
-  color: var(--amber);
+  color: var(--marigold);
 }
 
 .queue-toggle {
   font-size: 11px;
-  color: rgba(243, 235, 224, 0.55);
+  color: rgba(255, 243, 214, 0.55);
   font-variant-numeric: tabular-nums;
 }
 
 .notice {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 8px 12px;
   border-radius: 14px;
-  background: rgba(196, 92, 42, 0.12);
-  border: 1px solid rgba(196, 92, 42, 0.28);
+  background: rgba(229, 56, 59, 0.14);
+  border: 1px solid rgba(229, 56, 59, 0.32);
   font-size: 12px;
   line-height: 1.45;
-  color: rgba(243, 235, 224, 0.82);
+  color: rgba(255, 243, 214, 0.85);
 }
 
 .notice a {
-  color: var(--amber);
+  color: var(--marigold);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -550,8 +594,8 @@
   border-radius: 100px;
   background: linear-gradient(
     to right,
-    var(--amber) var(--fill, 0%),
-    rgba(255, 255, 255, 0.12) var(--fill, 0%)
+    var(--marigold) var(--fill, 0%),
+    rgba(255, 243, 214, 0.14) var(--fill, 0%)
   );
 }
 
@@ -560,8 +604,8 @@
   border-radius: 100px;
   background: linear-gradient(
     to right,
-    var(--amber) var(--fill, 0%),
-    rgba(255, 255, 255, 0.12) var(--fill, 0%)
+    var(--marigold) var(--fill, 0%),
+    rgba(255, 243, 214, 0.14) var(--fill, 0%)
   );
 }
 
@@ -572,8 +616,8 @@
   height: 10px;
   margin-top: -3px;
   border-radius: 999px;
-  background: var(--fog);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  background: var(--cream);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 .range::-moz-range-thumb {
@@ -581,12 +625,12 @@
   height: 10px;
   border: 0;
   border-radius: 999px;
-  background: var(--fog);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  background: var(--cream);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 .range:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--marigold);
   outline-offset: 4px;
   border-radius: 100px;
 }
@@ -603,7 +647,7 @@
 /* ---------- Spotify embed ---------- */
 
 .spotify-embed {
-  margin-top: 12px;
+  margin-top: 14px;
   border-radius: 14px;
   overflow: hidden;
 }
@@ -626,14 +670,14 @@
 /* ---------- queue ---------- */
 
 .queue {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 8px;
   max-height: 17rem;
   overflow-y: auto;
   list-style: none;
   border-radius: 22px;
-  border: 1px solid rgba(255, 248, 240, 0.08);
-  background: rgba(18, 15, 23, 0.72);
+  border: 1px solid var(--hairline);
+  background: var(--panel);
   -webkit-backdrop-filter: blur(30px);
   backdrop-filter: blur(30px);
 }
@@ -650,11 +694,11 @@
 }
 
 .queue-row:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 243, 214, 0.06);
 }
 
 .queue-row.is-active {
-  background: rgba(232, 163, 90, 0.12);
+  background: rgba(255, 183, 3, 0.14);
 }
 
 .queue-index {
@@ -664,11 +708,11 @@
   flex-shrink: 0;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: rgba(243, 235, 224, 0.4);
+  color: rgba(255, 243, 214, 0.4);
 }
 
 .queue-row.is-active .queue-index {
-  color: var(--amber);
+  color: var(--marigold);
 }
 
 .queue-eq {
@@ -682,7 +726,7 @@
   width: 2.5px;
   height: 100%;
   border-radius: 2px;
-  background: var(--amber);
+  background: var(--marigold);
   transform-origin: bottom;
   animation: eq 0.9s ease-in-out infinite;
 }
@@ -714,7 +758,7 @@
 
 .queue-title {
   font-size: 0.875rem;
-  color: var(--fog);
+  color: var(--cream);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -722,7 +766,7 @@
 
 .queue-artist {
   font-size: 0.75rem;
-  color: #a29ca8;
+  color: var(--dim);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -732,22 +776,22 @@
   flex-shrink: 0;
   padding: 2px 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 243, 214, 0.07);
   font-size: 9px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(243, 235, 224, 0.5);
+  color: rgba(255, 243, 214, 0.5);
 }
 
 .queue-len {
   flex-shrink: 0;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: rgba(243, 235, 224, 0.35);
+  color: rgba(255, 243, 214, 0.35);
 }
 
 /* ==========================================================================
-   Responsive — the pill unrolls into a stacked card.
+   Responsive — the panel unrolls into a stacked card.
    ========================================================================== */
 
 @media (max-width: 720px) {
@@ -755,7 +799,7 @@
     padding: 5.5rem 0 2.5rem;
   }
 
-  .marquee-logo {
+  .wordmark {
     margin-bottom: 1.75rem;
   }
 
