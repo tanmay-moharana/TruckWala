@@ -19,16 +19,16 @@ export default function App() {
       <main className="stage">
         <h1 className="sr-only">Baithak</h1>
 
-        <a href="/" className="nav-logo" aria-label="Baithak home">
+        <OnlineBadge />
+
+        <div className="marquee-logo">
           <img
             src="/logo.png"
             alt="Baithak — Indian Lofi. Real Moments."
             width={993}
             height={330}
           />
-        </a>
-
-        <OnlineBadge />
+        </div>
 
         <div className="player-dock">
           <Player tracks={tracks} onPlayingChange={setPlaying} />

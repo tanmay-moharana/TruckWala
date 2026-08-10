@@ -35,11 +35,22 @@ function loadYouTubeApi(): Promise<typeof YT> {
 }
 
 /**
+ * Videos tend to open on a few seconds of channel bumper, so the first chapter
+ * skips them. Later chapters already start mid-video and are left alone.
+ */
+const COLD_OPEN_SKIP = 5;
+
+export function effectiveStart(track: Track): number {
+  const start = track.start ?? 0;
+  return start > 0 ? start : COLD_OPEN_SKIP;
+}
+
+/**
  * The playlist is one long video sliced into chapters, so a "track" is a
  * start/end window inside it rather than its own video.
  */
 function chapterBounds(track: Track, videoDuration: number) {
-  const start = track.start ?? 0;
+  const start = effectiveStart(track);
   const end =
     typeof track.end === "number"
       ? track.end
@@ -99,7 +110,7 @@ export function useYouTubeEngine({
           playsinline: 1,
           rel: 0,
           modestbranding: 1,
-          start: Math.floor(trackRef.current.start ?? 0),
+          start: Math.floor(effectiveStart(trackRef.current)),
         },
         events: {
           onReady: () => setReady(true),
@@ -138,7 +149,7 @@ export function useYouTubeEngine({
     const player = playerRef.current;
     if (!player || !ready) return;
 
-    const start = Math.max(0, Math.floor(track.start ?? 0));
+    const start = Math.max(0, Math.floor(effectiveStart(track)));
     const sameVideo =
       typeof player.getVideoData === "function" &&
       player.getVideoData()?.video_id === track.youtubeId;
@@ -216,7 +227,7 @@ export function useYouTubeEngine({
     const player = playerRef.current;
     if (!player) return;
     startedRef.current = true;
-    const start = trackRef.current.start ?? 0;
+    const start = effectiveStart(trackRef.current);
     player.seekTo(Math.max(0, start + seconds), true);
   }, []);
 
