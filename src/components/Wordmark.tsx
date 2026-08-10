@@ -16,7 +16,9 @@ export function Wordmark() {
         Truck<span>Wala</span>
       </h1>
 
-      <p className="wordmark-sub">रात भर का सफ़र · highway lo-fi</p>
+      <p className="wordmark-sub">
+        <span className="deva">रात भर का सफ़र</span> · highway lo-fi
+      </p>
     </div>
   );
 }

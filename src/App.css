@@ -147,6 +147,14 @@
   color: rgba(255, 243, 214, 0.6);
 }
 
+/* Figtree carries no Devanagari, so without this the Hindi silently falls back
+   to whatever the visitor happens to have installed. */
+.deva {
+  font-family: "Rozha One", Georgia, serif;
+  font-size: 1.15em;
+  letter-spacing: 0;
+}
+
 .online {
   position: fixed;
   top: 1.25rem;
